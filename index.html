@@ -407,10 +407,11 @@
 
         <div class="shaft-option-container" style="display: flex; flex-direction: column; align-items: stretch; gap: 8px; font-size: 13px;">
             <span data-i18n="visShaftTitle" style="font-weight: 600; font-size: 12px; color: var(--text-secondary);">Schacht-Option</span>
-            <div class="floor-grid" id="shaft-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="floor-grid" id="shaft-grid" style="grid-template-columns: repeat(2, 1fr);">
                 <button class="floor-btn" id="s-btn-back" onclick="selectShaftPosition('back')" data-i18n="shaftBack">Hinten Mitte</button>
                 <button class="floor-btn" id="s-btn-right" onclick="selectShaftPosition('right')" data-i18n="shaftRight">Seite rechts</button>
                 <button class="floor-btn" id="s-btn-diagonal" onclick="selectShaftPosition('diagonal')" data-i18n="shaftDiag">Hinten rechts</button>
+                <button class="floor-btn" id="s-btn-backleft" onclick="selectShaftPosition('backleft')" data-i18n="shaftBackLeft">Hinten links</button>
             </div>
         </div>
 
@@ -418,7 +419,7 @@
             <span data-i18n="visBathTitle" style="font-weight: 600; font-size: 12px; color: var(--text-secondary);">Bad-Option (EG)</span>
             <div class="floor-grid" id="bath-grid" style="grid-template-columns: repeat(2, 1fr);">
                 <button class="floor-btn" id="b-btn-side" onclick="selectBathPosition('side')" data-i18n="bathSide">Vorne links</button>
-                <button class="floor-btn active" id="b-btn-back" onclick="selectBathPosition('back')" data-i18n="bathBack">Hinten (3x1,8m)</button>
+                <button class="floor-btn active" id="b-btn-back" onclick="selectBathPosition('back')" data-i18n="bathBack">Hinten (3x1,5m)</button>
             </div>
         </div>
 
@@ -546,7 +547,7 @@
                 </li>
                 <li class="legend-item">
                     <span class="legend-color" style="background:#06b6d4; border: 1px solid rgba(0,0,0,0.2);"></span>
-                    <span data-i18n="legBath"><b>Badezimmer EG:</b> Schaltbare Grundriss-Option (Vorne links 1,2x2,8m vs. Großes Bad hinten 3,0x1,8m).</span>
+                    <span data-i18n="legBath"><b>Badezimmer EG:</b> Schaltbare Grundriss-Option (Vorne links 1,2x2,8m vs. Großes Bad hinten 3,0x1,5m).</span>
                 </li>
 
                 <li class="legend-item">
@@ -565,7 +566,7 @@
             </ul>
         </div>
 
-        <div class="version-tag">v5.2.11</div>
+        <div class="version-tag">v5.2.12</div>
     </div>
     
     <!-- Persistenter Hinweis auf ungespeicherte Overrides. Auswahl/Verschieben per Klick+Tastatur
@@ -621,9 +622,10 @@
                 shaftBack: "Hinten Mitte",
                 shaftRight: "Seite rechts",
                 shaftDiag: "Hinten rechts",
+                shaftBackLeft: "Hinten links",
                 visBathTitle: "Bad-Option (EG)",
                 bathSide: "Vorne links",
-                bathBack: "Hinten (3x1,8m)",
+                bathBack: "Hinten (3x1,5m)",
                 visFurniture: "Möbel einblenden",
                 visLabels: "Labels einblenden",
                 visDimensions: "Bemaßung einblenden",
@@ -637,10 +639,10 @@
                 legTitle: "Legende",
                 legWall: "<b>Mauerwerk:</b> 0.5m dicke Außenwände (transparent schaltbar).",
                 legFloor: "<b>Böden / Decken:</b> Massive Zwischendecken. Im 2. OG historische Bogendecke.",
-                legBath: "<b>Badezimmer EG:</b> Schaltbare Grundriss-Option (Vorne links 1,2x2,8m vs. Großes Bad hinten 3,0x1,8m).",
+                legBath: "<b>Badezimmer EG:</b> Schaltbare Grundriss-Option (Vorne links 1,2x2,8m vs. Großes Bad hinten 3,0x1,5m).",
 
                 legNewStairs: "<b>Neue Wendeltreppe:</b> Platzsparend im 3. OG hinten rechts (1,2m x 1,2m) mit Austrittshaus auf Terrasse.",
-                legPipes: "<b>Versorgungsleitungen:</b> Abwasser (Orange, zur Str.), Elektro (Schwarz), Warmwasser (Rot), Kaltwasser (Cyan). Schacht schaltbar (hinten vs. rechts vs. diagonal).",
+                legPipes: "<b>Versorgungsleitungen:</b> Abwasser (Orange, zur Str.), Elektro (Schwarz), Warmwasser (Rot), Kaltwasser (Cyan). Schacht schaltbar (hinten vs. rechts vs. diagonal vs. hinten links).",
                 legCrane: "<b>Terrassenkran:</b> Standrohr auf verstellbarer Gerüstspindel (Gewindefußplatte), doppelt per V-Profil mit Gerüstankern in Ringschrauben an der linken Wand verankert; schwenkbare elektrische Winde.",
                 numTitle: "Innenwand-Nummerierung",
                 instructions: "<b>Bedienung:</b> Linksklick + Ziehen = Drehen | Rechtsklick + Ziehen = Verschieben | Mausrad = Zoomen"
@@ -668,9 +670,10 @@
                 shaftBack: "Back Center",
                 shaftRight: "Right Side",
                 shaftDiag: "Back Right",
+                shaftBackLeft: "Back Left",
                 visBathTitle: "Bathroom Option (GF)",
                 bathSide: "Front Left",
-                bathBack: "Rear (3x1.8m)",
+                bathBack: "Rear (3x1.5m)",
                 visFurniture: "Show Furniture",
                 visLabels: "Show Labels",
                 visDimensions: "Show Dimensions",
@@ -684,7 +687,7 @@
                 legTitle: "Legend",
                 legWall: "<b>Masonry:</b> 0.5m thick outer walls (can be transparent).",
                 legFloor: "<b>Floors / Ceilings:</b> Solid ceilings. Historic vault ceiling on 2nd floor.",
-                legBath: "<b>Bathroom GF:</b> Switchable floor plan option (Front left 1.2x2.8m vs. Large bath back 3.0x1.8m).",
+                legBath: "<b>Bathroom GF:</b> Switchable floor plan option (Front left 1.2x2.8m vs. Large bath back 3.0x1.5m).",
 
                 legNewStairs: "<b>New Spiral Stairs:</b> Space-saving on 3rd floor back right (1.2m x 1.2m) with exit house on terrace.",
                 legPipes: "<b>Utility Pipes:</b> Waste (Orange, to street), Electric (Black), Hot Water (Red), Cold (Cyan). Switchable shaft (back vs. right vs. diagonal).",
@@ -715,9 +718,10 @@
                 shaftBack: "Posteriore centro",
                 shaftRight: "Lato destro",
                 shaftDiag: "Posteriore destro",
+                shaftBackLeft: "Posteriore sinistro",
                 visBathTitle: "Opzione Bagno (PT)",
                 bathSide: "Fronte sinistra",
-                bathBack: "Posteriore (3x1,8m)",
+                bathBack: "Posteriore (3x1,5m)",
                 visFurniture: "Mostra Mobili",
                 visLabels: "Mostra Etichette",
                 visDimensions: "Mostra Quote",
@@ -731,7 +735,7 @@
                 legTitle: "Legenda",
                 legWall: "<b>Muratura:</b> Muri esterni di 0,5m (rendibili trasparenti).",
                 legFloor: "<b>Pavimenti / Soffitti:</b> Solai massicci. Soffitto a volta storico al 2° piano.",
-                legBath: "<b>Bagno PT:</b> Opzione planimetrica selezionabile (Fronte sinistra 1,2x2,8m vs. Grande bagno posteriore 3,0x1,8m).",
+                legBath: "<b>Bagno PT:</b> Opzione planimetrica selezionabile (Fronte sinistra 1,2x2,8m vs. Grande bagno posteriore 3,0x1,5m).",
 
                 legNewStairs: "<b>Nuova Scala a Chiocciola:</b> Salvaspazio al 3° piano a destra (1,2m x 1,2m) con casotto in terrazza.",
                 legPipes: "<b>Impianti:</b> Scarico (Arancio, strada), Elettrico (Nero), Acqua calda (Rosso), Fredda (Ciano). Vano selezionabile (dietro vs. destra vs. diagonale).",
@@ -931,6 +935,8 @@
         let shaftBackObjects = [];
         let shaftRightObjects = [];
         let shaftDiagObjects = [];
+        let shaftLeftObjects = [];
+        let steelLeftGroup;
         let labelObjects = [];
         let furnitureObjects = [];
         let craneObjects = [];
@@ -957,7 +963,7 @@
         let floorsTransparent = false;
         let showInstallations = true;
         let shaftOnRight = false;
-        let shaftPosition = 'back'; // 'back', 'right', 'diagonal'
+        let shaftPosition = 'back'; // 'back', 'right', 'diagonal', 'backleft'
         let bathPosition = 'back';  // 'side', 'back'
         let bathSideGroup, bathBackGroup;
         let bathSideFurnitureGroup, bathBackFurnitureGroup;
@@ -1434,6 +1440,8 @@
                 document.getElementById('s-btn-right').classList.add('active');
             } else if (shaftPosition === 'diagonal') {
                 document.getElementById('s-btn-diagonal').classList.add('active');
+            } else if (shaftPosition === 'backleft') {
+                document.getElementById('s-btn-backleft').classList.add('active');
             }
             
             // Bath position UI initialization
@@ -2026,28 +2034,28 @@
             grp.add(bathSideGroup);
 
             // =========================================================================
-            // 2. OPTION "HINTEN" (3,0m x 2,0m Großbad an der Rückwand)
+            // 2. OPTION "HINTEN" (3,0m x 1,5m Bad an der Rückwand)
             // =========================================================================
             bathBackGroup = new THREE.Group();
 
-            // Durchgehende Trennwand bei Z = -0.7 mit Türöffnung bei X = -1,30 bis -0,50 (weit links)
+            // Durchgehende Trennwand bei Z = -1.0 mit Türöffnung bei X = -1,30 bis -0,50 (weit links)
             const wallBackPartL = new THREE.Mesh(new THREE.BoxGeometry(0.2, H, 0.05), innerWallMat);
-            wallBackPartL.position.set(-1.4, H/2, -0.7);
+            wallBackPartL.position.set(-1.4, H/2, -1.0);
             bathBackGroup.add(wallBackPartL);
 
             const wallBackPartR = new THREE.Mesh(new THREE.BoxGeometry(2.0, H, 0.05), innerWallMat);
-            wallBackPartR.position.set(0.5, H/2, -0.7);
+            wallBackPartR.position.set(0.5, H/2, -1.0);
             bathBackGroup.add(wallBackPartR);
 
             // Türsturz
             const topH_back = H - 2.0;
             const doorHeaderBack = new THREE.Mesh(new THREE.BoxGeometry(0.8, topH_back, 0.05), innerWallMat);
-            doorHeaderBack.position.set(-0.9, 2.0 + topH_back/2, -0.7);
+            doorHeaderBack.position.set(-0.9, 2.0 + topH_back/2, -1.0);
             bathBackGroup.add(doorHeaderBack);
 
             // Holztür mit Türdrücker
             const bathBackDoorHinge = new THREE.Group();
-            bathBackDoorHinge.position.set(-1.3, 0, -0.7);
+            bathBackDoorHinge.position.set(-1.3, 0, -1.0);
             const bathBackDoorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.78, 1.98, 0.04), doorWoodMat);
             bathBackDoorLeaf.position.set(0.39, 1.0, 0);
             bathBackDoorHinge.add(bathBackDoorLeaf);
@@ -2059,62 +2067,62 @@
             bathBackDoorHinge.rotation.y = -Math.PI / 3;
             bathBackGroup.add(bathBackDoorHinge);
 
-            // Möbel Option Hinten (3x1,8m)
+            // Möbel Option Hinten (3x1,5m)
             bathBackFurnitureGroup = new THREE.Group();
             bathBackFurnitureGroup.visible = showFurniture && (bathPosition === 'back');
             furnitureObjects.push(bathBackFurnitureGroup);
 
-            // 1. Großzügige Walk-In Dusche (hinten rechts: X = 0.2 bis 1.5, Z = -2.5 bis -1.4)
+            // 1. Großzügige Walk-In Dusche (hinten rechts: X = 0.3 bis 1.5, Z = -2.5 bis -1.6)
             const showerTrayBack = new THREE.Mesh(
-                new THREE.BoxGeometry(1.3, 0.03, 1.1),
+                new THREE.BoxGeometry(1.2, 0.03, 0.9),
                 new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.85 })
             );
-            showerTrayBack.position.set(0.85, 0.015, -1.95);
+            showerTrayBack.position.set(0.9, 0.015, -2.05);
             bathBackFurnitureGroup.add(showerTrayBack);
 
             // Klarglas Duschabtrennung Walk-In (feststehend)
-            const showerGlassBack = new THREE.Mesh(new THREE.BoxGeometry(0.01, 2.0, 1.1), glassMat);
-            showerGlassBack.position.set(0.2, 1.0, -1.95);
+            const showerGlassBack = new THREE.Mesh(new THREE.BoxGeometry(0.01, 2.0, 0.9), glassMat);
+            showerGlassBack.position.set(0.3, 1.0, -2.05);
             bathBackFurnitureGroup.add(showerGlassBack);
 
             // Duscharmatur an der rechten Außenwand
             const showerPipeBack = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.6, 12), chromeMat);
-            showerPipeBack.position.set(1.46, 1.1, -1.95);
+            showerPipeBack.position.set(1.46, 1.1, -2.05);
             bathBackFurnitureGroup.add(showerPipeBack);
 
             const showerHeadBack = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.02, 24), chromeMat);
-            showerHeadBack.position.set(1.15, 1.9, -1.95);
+            showerHeadBack.position.set(1.15, 1.9, -2.05);
             bathBackFurnitureGroup.add(showerHeadBack);
 
             const showerArmBack = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.02, 0.02), chromeMat);
-            showerArmBack.position.set(1.31, 1.9, -1.95);
+            showerArmBack.position.set(1.31, 1.9, -2.05);
             bathBackFurnitureGroup.add(showerArmBack);
 
             const showerMixerBack = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.08, 0.22), chromeMat);
-            showerMixerBack.position.set(1.44, 1.0, -1.95);
+            showerMixerBack.position.set(1.44, 1.0, -2.05);
             bathBackFurnitureGroup.add(showerMixerBack);
 
             // 2. Großer moderner Waschtisch an der linken Wand (X = -1.5)
             const vanityBack = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.5, 1.0), woodFurnitureMat);
-            vanityBack.position.set(-1.275, 0.45, -1.7);
+            vanityBack.position.set(-1.275, 0.45, -1.92);
             bathBackFurnitureGroup.add(vanityBack);
 
             const basinBack = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.10, 0.65), ceramicMat);
-            basinBack.position.set(-1.275, 0.75, -1.7);
+            basinBack.position.set(-1.275, 0.75, -1.92);
             bathBackFurnitureGroup.add(basinBack);
 
             const tapBack = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.18, 0.06), chromeMat);
-            tapBack.position.set(-1.42, 0.86, -1.7);
+            tapBack.position.set(-1.42, 0.86, -1.92);
             bathBackFurnitureGroup.add(tapBack);
 
             // LED-Wandspiegel
             const mirrorBack = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.80, 0.80), mirrorGlassMat);
-            mirrorBack.position.set(-1.485, 1.45, -1.7);
+            mirrorBack.position.set(-1.485, 1.45, -1.92);
             bathBackFurnitureGroup.add(mirrorBack);
 
             const mirrorFrameMat = new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.3, emissive: 0x0284c7, emissiveIntensity: 0.3 });
             const mirrorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.83, 0.83), mirrorFrameMat);
-            mirrorFrame.position.set(-1.492, 1.45, -1.7);
+            mirrorFrame.position.set(-1.492, 1.45, -1.92);
             bathBackFurnitureGroup.add(mirrorFrame);
 
             // 3. Wand-WC mit Vorwandelement an der Rückwand (links)
@@ -2134,21 +2142,21 @@
             flushPlateBack.position.set(-0.55, 0.95, -2.315);
             bathBackFurnitureGroup.add(flushPlateBack);
 
-            // 4. Design-Handtuchwärmer an der linken Wand (Z = -0.9)
+            // 4. Design-Handtuchwärmer an der linken Wand (Z = -1.21)
             const towelWarmerGrp = new THREE.Group();
             const railMat = new THREE.MeshStandardMaterial({ color: '#475569', metalness: 0.8, roughness: 0.2 });
             const tRailV1 = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.3, 8), railMat);
-            tRailV1.position.set(-1.46, 1.1, -1.1);
+            tRailV1.position.set(-1.46, 1.1, -1.38);
             towelWarmerGrp.add(tRailV1);
             const tRailV2 = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.3, 8), railMat);
-            tRailV2.position.set(-1.46, 1.1, -0.7);
+            tRailV2.position.set(-1.46, 1.1, -1.04);
             towelWarmerGrp.add(tRailV2);
             for (let r = 0; r < 8; r++) {
                 const rH = 0.55 + r * 0.15;
-                const rGeo = new THREE.CylinderGeometry(0.008, 0.008, 0.4, 8);
+                const rGeo = new THREE.CylinderGeometry(0.008, 0.008, 0.34, 8);
                 rGeo.rotateX(Math.PI / 2);
                 const rMesh = new THREE.Mesh(rGeo, railMat);
-                rMesh.position.set(-1.46, rH, -0.9);
+                rMesh.position.set(-1.46, rH, -1.21);
                 towelWarmerGrp.add(rMesh);
             }
             bathBackFurnitureGroup.add(towelWarmerGrp);
@@ -2379,6 +2387,66 @@
             installationObjects.push(equipGrpDiag);
             shaftDiagObjects.push(equipGrpDiag);
 
+            // 4. OPTION D: Schacht hinten links - Aggregate wie Option A unter der Treppe rechts
+            const equipGrpLeft = new THREE.Group();
+
+            const tankLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.0, 16), tankMat);
+            tankLeft.position.set(1.2, 0.5, 0.6);
+            tankLeft.userData.isSelectable = true;
+            tankLeft.userData.name = "Warmwassertank (Option D)";
+            equipGrpLeft.add(tankLeft);
+
+            const wpLeft = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.35, 0.4), wpMat);
+            wpLeft.position.set(1.2, 1.175, 0.6);
+            wpLeft.userData.isSelectable = true;
+            wpLeft.userData.name = "Wärmepumpe (Option D)";
+            equipGrpLeft.add(wpLeft);
+
+            const autoLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.5, 16), autoMat);
+            autoLeft.position.set(1.2, 0.25, 1.1);
+            autoLeft.userData.isSelectable = true;
+            autoLeft.userData.name = "Autoklav (Option D)";
+            equipGrpLeft.add(autoLeft);
+
+            const stubRedLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.35, 8), pipeRedMat);
+            stubRedLeft.rotation.z = Math.PI / 2;
+            stubRedLeft.position.set(1.375, 0.8, 0.6);
+            equipGrpLeft.add(stubRedLeft);
+
+            equipGrpLeft.add(createCurvedConduit([
+                V(1.55, 0.8, 0.6),
+                V(1.55, -0.05, 0.6),
+                V(1.55, -0.05, -2.55),
+                V(-1.21, -0.05, -2.55),
+                V(-1.21, 0.8, -2.55)
+            ], 0.02, 0.07, false, 0xef4444));
+
+            const stubCyanLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.35, 8), pipeCyanMat);
+            stubCyanLeft.rotation.z = Math.PI / 2;
+            stubCyanLeft.position.set(1.375, 0.3, 1.1);
+            equipGrpLeft.add(stubCyanLeft);
+
+            equipGrpLeft.add(createCurvedConduit([
+                V(1.55, 0.3, 1.1),
+                V(1.55, -0.05, 1.1),
+                V(1.55, -0.05, -2.55),
+                V(-1.155, -0.05, -2.55),
+                V(-1.155, 0.3, -2.55)
+            ], 0.02, 0.07, false, 0x06b6d4));
+
+            const labelWpTankLeft = createTextSpriteSmall("wpTank", "#ef4444");
+            labelWpTankLeft.position.set(2.6, 1.6, 0.6);
+            equipGrpLeft.add(labelWpTankLeft);
+
+            const labelAutoLeft = createTextSpriteSmall("auto", "#06b6d4");
+            labelAutoLeft.position.set(2.6, 0.6, 1.1);
+            equipGrpLeft.add(labelAutoLeft);
+
+            equipGrpLeft.visible = showInstallations && (shaftPosition === 'backleft');
+            grp.add(equipGrpLeft);
+            installationObjects.push(equipGrpLeft);
+            shaftLeftObjects.push(equipGrpLeft);
+
             // Flurbreite (nur bei Bad Vorne Links)
             const dimFlur = createDimensionLine(V(-0.275, 0.5, 0.5), V(0.35, 0.5, 0.5), "62,5 cm", 0xc2410c, V(0, 0, 1), 0.15);
             dimFlur.visible = showDimensions && (bathPosition === 'side');
@@ -2408,18 +2476,27 @@
             bathSideDimObjects.push(dimBathDepthSide);
             grp.add(dimBathDepthSide);
 
-            // Badezimmer-Maße Option Hinten (3x1,8m)
-            const dimBathWidthBack = createDimensionLine(V(-1.5, 0.05, -0.6), V(1.5, 0.05, -0.6), "3,00 m", 0xc2410c, V(0, 0, 1), 0.15);
+            // Badezimmer-Maße Option Hinten (3x1,5m)
+            const dimBathWidthBack = createDimensionLine(V(-1.5, 0.05, -0.9), V(1.5, 0.05, -0.9), "3,00 m", 0xc2410c, V(0, 0, 1), 0.15);
             dimBathWidthBack.visible = showDimensions && (bathPosition === 'back');
             bathBackDimObjects.push(dimBathWidthBack);
             grp.add(dimBathWidthBack);
 
-            const dimBathDepthBack = createDimensionLine(V(-1.4, 0.05, -2.5), V(-1.4, 0.05, -0.7), "1,80 m", 0xc2410c, V(1, 0, 0), 0.15);
+            const dimBathDepthBack = createDimensionLine(V(-1.4, 0.05, -2.5), V(-1.4, 0.05, -1.0), "1,50 m", 0xc2410c, V(1, 0, 0), 0.15);
             dimBathDepthBack.visible = showDimensions && (bathPosition === 'back');
             bathBackDimObjects.push(dimBathDepthBack);
             grp.add(dimBathDepthBack);
 
-            const dimFoyerDepthBack = createDimensionLine(V(-1.4, 0.05, -0.7), V(-1.4, 0.05, 2.5), "3,20 m", 0xc2410c, V(1, 0, 0), 0.15);
+            // Duschmaße: Breite an der Vorderkante, Tiefe an der Glaswand
+            const dimShowerWidth = createDimensionLine(V(0.3, 0.08, -1.6), V(1.5, 0.08, -1.6), "1,20 m", 0xc2410c, V(0, 0, 1), 0.12);
+            const dimShowerDepth = createDimensionLine(V(0.3, 0.08, -2.5), V(0.3, 0.08, -1.6), "90 cm", 0xc2410c, V(-1, 0, 0), 0.12);
+            [dimShowerWidth, dimShowerDepth].forEach(dim => {
+                dim.visible = showDimensions && (bathPosition === 'back');
+                bathBackDimObjects.push(dim);
+                grp.add(dim);
+            });
+
+            const dimFoyerDepthBack = createDimensionLine(V(-1.4, 0.05, -1.0), V(-1.4, 0.05, 2.5), "3,50 m", 0xc2410c, V(1, 0, 0), 0.15);
             dimFoyerDepthBack.visible = showDimensions && (bathPosition === 'back');
             bathBackDimObjects.push(dimFoyerDepthBack);
             grp.add(dimFoyerDepthBack);
@@ -4523,6 +4600,87 @@
 
 
 
+            // 4. OPTION D: Schacht hinten links (X = -1.3), senkrecht ohne Knick
+            const xLeft = -1.3;
+            const registerLeft = (obj, floorIdx) => {
+                obj.visible = (shaftPosition === 'backleft') && showInstallations;
+                floorGroups[floorIdx].add(obj);
+                installationObjects.push(obj);
+                shaftLeftObjects.push(obj);
+            };
+
+            segments.forEach(seg => {
+                const sMesh = new THREE.Mesh(new THREE.BoxGeometry(0.35, seg.l, 0.2), shaftMat);
+                sMesh.position.set(xLeft, seg.y, -2.6);
+                registerLeft(sMesh, seg.idx);
+            });
+
+            pipes.forEach((p) => {
+                segments.forEach(seg => {
+                    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(p.r, p.r, seg.l, 16), p.mat);
+                    // Gleiche Abstände wie in Option A (dort Schachtmitte bei X = -0.05)
+                    mesh.position.set(xLeft + (p.x + 0.05), seg.y, -2.6);
+                    registerLeft(mesh, seg.idx);
+                });
+            });
+
+            registerLeft(createPipeBetween(V(xLeft, 0.0, -2.6), V(xLeft, -0.10, -2.6), 0.05, pipeMatWaste), 0);
+            registerLeft(createPipeBetween(V(xLeft, -0.10, -2.6), V(xLeft, -0.35, -2.35), 0.05, pipeMatWaste), 0);
+            registerLeft(createPipeBetween(V(xLeft, -0.35, -2.35), V(0.0, -0.35, 3.2), 0.05, pipeMatWaste), 0);
+
+            const elecBoxLeft = new THREE.Group();
+            elecBoxLeft.userData.isSelectable = true;
+            elecBoxLeft.userData.name = "Hauptverteilung (Option D)";
+            const elecBoxLeftMesh = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.4, 0.3), elecBoxMat);
+            elecBoxLeftMesh.position.set(1.55, 1.5, -0.35);
+            elecBoxLeft.add(elecBoxLeftMesh);
+            elecBoxLeft.add(createCurvedConduit([
+                V(1.55, 1.4, -0.35),
+                V(1.55, Y_conduitElecEG, -0.35),
+                V(1.55, Y_conduitElecEG, -2.55),
+                V(xLeft - 0.12, Y_conduitElecEG, -2.55),
+                V(xLeft - 0.12, 0.2, -2.55)
+            ], 0.02, 0.07, false));
+            const labelElecLeft = createTextSpriteSmall("elec", "#3b82f6");
+            labelElecLeft.position.set(2.6, 1.85, -0.35);
+            elecBoxLeft.add(labelElecLeft);
+            registerLeft(elecBoxLeft, 0);
+
+            // U-Stahl am Durchbruch im Bogenansatz (tief wie bei Option B)
+            steelLeftGroup = new THREE.Group();
+            [[0.39, steelThick, 0.0, -2.48], [0.39, steelThick, 0.0, -2.72],
+             [steelThick, 0.24, -0.195, -2.6], [steelThick, 0.24, 0.195, -2.6]].forEach(([w, d, dx, z]) => {
+                const beam = new THREE.Mesh(new THREE.BoxGeometry(w, steelDepthRight, d), steelMat);
+                beam.position.set(xLeft + dx, frameYRight, z);
+                steelLeftGroup.add(beam);
+            });
+            steelLeftGroup.visible = (shaftPosition === 'backleft') && showInstallations;
+            floorGroups[2].add(steelLeftGroup);
+            installationObjects.push(steelLeftGroup);
+            shaftLeftObjects.push(steelLeftGroup);
+
+            // Unterverteiler rechts neben dem Schacht (1. OG, 2. OG, Küche)
+            [4.0, 6.5, 9.0].forEach((h, idx) => {
+                const fIdx = idx + 1;
+                const subBoxGroup = new THREE.Group();
+                subBoxGroup.userData.isSelectable = true;
+                subBoxGroup.userData.name = `Unterverteiler ${fIdx === 3 ? "Küche" : fIdx + ". OG"} (Option D)`;
+
+                const boxMesh = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.20, 0.08), elecBoxMat);
+                boxMesh.position.set(-1.0, h, -2.55);
+                subBoxGroup.add(boxMesh);
+
+                const pipeMesh = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.02, 0.02), elecBoxMat);
+                pipeMesh.position.set(-1.1, h, -2.55);
+                subBoxGroup.add(pipeMesh);
+
+                const label = createTextSpriteSmall("elecSub", "#3b82f6");
+                label.position.set(-1.0, h + 0.25, -3.4);
+                subBoxGroup.add(label);
+
+                registerLeft(subBoxGroup, fIdx);
+            });
+
             // Sockets without static straight conduits (conduits are built as curved daisy-chains below)
             //
             // Datenmodell + generischer Renderer (Pilot für den Umbau auf ein modell-getriebenes
@@ -4637,10 +4795,10 @@
 
 
             // Build the curved conduits for each floor and each shaft option
-            const options = ['back', 'right', 'diagonal'];
+            const options = ['back', 'right', 'diagonal', 'backleft'];
             
             options.forEach(opt => {
-                const targetObjectsList = opt === 'back' ? shaftBackObjects : opt === 'right' ? shaftRightObjects : shaftDiagObjects;
+                const targetObjectsList = { back: shaftBackObjects, right: shaftRightObjects, diagonal: shaftDiagObjects, backleft: shaftLeftObjects }[opt];
                 
                 // Floor 0 (EG)
                 {
@@ -4651,7 +4809,7 @@
                     group.visible = (shaftPosition === opt) && showInstallations;
                     
                     let paths = [];
-                    if (opt === 'back') {
+                    if (opt === 'back' || opt === 'backleft') {
                         const boxX = -0.35;
                         paths = [
                             // Zuleitung vom Hauptverteilerkasten zum Steckdosen-Verteilpunkt (am Boden geführt, ohne unnötigen Aufstieg über dem Bad)
@@ -4727,7 +4885,7 @@
                     // EG Switch conduit runs down to the floor, along the floor, and up inside the wall to the riser
                     lightPaths.push([V(0.35, 1.1, 1.8), V(0.35, 0.0, 1.8), V(0.35, 0.0, 0.1)]);
                     
-                    if (opt === 'back') {
+                    if (opt === 'back' || opt === 'backleft') {
                         lightPaths.push([V(-0.35, 0.0, -2.54), V(0.35, 0.0, -2.54), V(0.35, 0.0, 0.1)]);
                     } else if (opt === 'right') {
                         lightPaths.push([V(1.54, 1.5, -0.35), V(1.54, 0.0, -0.35), V(0.35, 0.0, -0.35), V(0.35, 0.0, 0.1)]);
@@ -4781,13 +4939,14 @@
                     group.visible = (shaftPosition === opt) && showInstallations;
                     
                     let paths = [];
-                    if (opt === 'back') {
+                    if (opt === 'back' || opt === 'backleft') {
+                        const boxX = opt === 'back' ? -0.25 : -1.0;
                         paths = [
                             // Right-side corner socket
-                            [V(-0.25 + 0.02, h - 0.1, -2.54), V(-0.25 + 0.02, Y_conduit, -2.54), V(bx - 0.02, Y_conduit, -2.54), V(bx - 0.02, Y_socket, -2.54)],
+                            [V(boxX + 0.02, h - 0.1, -2.54), V(boxX + 0.02, Y_conduit, -2.54), V(bx - 0.02, Y_conduit, -2.54), V(bx - 0.02, Y_socket, -2.54)],
                             
                             // Left-side daisy-chain
-                            [V(-0.25 - 0.02, h - 0.1, -2.54), V(-0.25 - 0.02, Y_conduit, -2.54), V(-1.54, Y_conduit, -2.54), V(-1.54, Y_conduit, z_s1 - 0.02), V(-1.54, y_s1, z_s1 - 0.02)],
+                            [V(boxX - 0.02, h - 0.1, -2.54), V(boxX - 0.02, Y_conduit, -2.54), V(-1.54, Y_conduit, -2.54), V(-1.54, Y_conduit, z_s1 - 0.02), V(-1.54, y_s1, z_s1 - 0.02)],
                             [V(-1.54, y_s1, z_s1 + 0.02), V(-1.54, Y_conduit, z_s1 + 0.02), V(-1.54, Y_conduit, -0.2 - 0.02), V(-1.54, Y_socket, -0.2 - 0.02)],
                             [V(-1.54, Y_socket, -0.2 + 0.02), V(-1.54, Y_conduit, -0.2 + 0.02), V(-1.54, Y_conduit, z_s3 - 0.02), V(-1.54, Y_socket, z_s3 - 0.02)],
                             [V(-1.54, Y_socket, z_s3 + 0.02), V(-1.54, Y_conduit, z_s3 + 0.02), V(-1.54, Y_conduit, z_s4 - 0.02), V(-1.54, Y_socket, z_s4 - 0.02)],
@@ -4877,8 +5036,8 @@
                     group.visible = (shaftPosition === opt) && showInstallations;
                     
                     let paths = [];
-                    if (opt === 'back' || opt === 'diagonal') {
-                        const boxX = -0.25;
+                    if (opt === 'back' || opt === 'diagonal' || opt === 'backleft') {
+                        const boxX = opt === 'backleft' ? -1.0 : -0.25;
                         paths = [
                             // Left-side daisy-chain
                             [V(boxX - 0.02, 8.9, -2.54), V(boxX - 0.02, Y_conduit, -2.54), V(-1.2 - 0.02, Y_conduit, -2.54), V(-1.2 - 0.02, 8.5, -2.54)],
@@ -5782,6 +5941,8 @@
                     obj.visible = val && (shaftPosition === 'right');
                 } else if (shaftDiagObjects.includes(obj)) {
                     obj.visible = val && (shaftPosition === 'diagonal');
+                } else if (obj === steelLeftGroup || shaftLeftObjects.includes(obj)) {
+                    obj.visible = val && (shaftPosition === 'backleft');
                 } else {
                     obj.visible = val;
                 }
@@ -5820,6 +5981,8 @@
                 document.getElementById('s-btn-right').classList.add('active');
             } else if (pos === 'diagonal') {
                 document.getElementById('s-btn-diagonal').classList.add('active');
+            } else if (pos === 'backleft') {
+                document.getElementById('s-btn-backleft').classList.add('active');
             }
 
             if (showInstallations) {
@@ -5834,6 +5997,8 @@
                         obj.visible = pos === 'right';
                     } else if (shaftDiagObjects.includes(obj)) {
                         obj.visible = pos === 'diagonal';
+                    } else if (obj === steelLeftGroup || shaftLeftObjects.includes(obj)) {
+                        obj.visible = pos === 'backleft';
                     }
                 });
             }
